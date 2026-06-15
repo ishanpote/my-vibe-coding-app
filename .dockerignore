@@ -1,0 +1,20 @@
+# Ignore virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Ignore Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore version control and local configs
+.git/
+.gitignore
+.idea/
+.vscode/
+
+# Ignore local run logs
+*.log

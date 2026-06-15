@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A lightweight Flask web application featuring a modern, premium responsive design to celebrate Vibe Coding.">
+    <title>Hello Vibe Coding! | Flask App</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <!-- Background glowing orbs that float dynamically -->
+    <div class="bg-glows" aria-hidden="true">
+        <div class="glow-orb orb-1" id="orb-1"></div>
+        <div class="glow-orb orb-2" id="orb-2"></div>
+        <div class="glow-orb orb-3" id="orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main>
+        <div class="container">
+            <section class="card" id="main-card">
+                <!-- Status indicator -->
+                <div class="status-badge" id="vibe-badge">
+                    <span class="status-dot"></span>
+                    <span id="vibe-status-label">Vibe: Chill</span>
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="title" id="main-title">
+                    Hello <span class="vibe-text">Vibe Coding!</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="description">
+                    Welcome to a sleek, responsive Python Web Application powered by Flask. Experiment with the control panel below to dynamically change the vibe.
+                </p>
+
+                <!-- Interactive Vibe Selector -->
+                <div class="vibe-selector-card">
+                    <h2 class="selector-title">Select Your Vibe</h2>
+                    <div class="btn-group">
+                        <button class="vibe-btn active" id="btn-chill" onclick="setVibe('chill')">
+                            🏝️ Chill
+                        </button>
+                        <button class="vibe-btn" id="btn-creative" onclick="setVibe('creative')">
+                            🎨 Creative
+                        </button>
+                        <button class="vibe-btn" id="btn-hyper" onclick="setVibe('hyper')">
+                            ⚡ Hyper
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Built with 🐍 <a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener noreferrer">Flask</a> &amp; ⚡ Passion. All rights reserved.</p>
+    </footer>
+
+    <!-- Interactive script to handle the micro-interactions -->
+    <script>
+        const root = document.documentElement;
+        const statusLabel = document.getElementById('vibe-status-label');
+        const mainTitle = document.getElementById('main-title');
+        
+        // Vibe configuration mapping
+        const vibes = {
+            chill: {
+                label: 'Vibe: Chill',
+                color: '#06b6d4', // Cyan
+                glow: 'rgba(6, 182, 212, 0.25)',
+                orb1: '#06b6d4',
+                orb2: '#a855f7',
+                orb3: '#f43f5e'
+            },
+            creative: {
+                label: 'Vibe: Creative',
+                color: '#a855f7', // Purple
+                glow: 'rgba(168, 85, 247, 0.25)',
+                orb1: '#a855f7',
+                orb2: '#ec4899',
+                orb3: '#06b6d4'
+            },
+            hyper: {
+                label: 'Vibe: Hyper',
+                color: '#f43f5e', // Pink/Red
+                glow: 'rgba(244, 63, 94, 0.25)',
+                orb1: '#f43f5e',
+                orb2: '#06b6d4',
+                orb3: '#a855f7'
+            }
+        };
+
+        function setVibe(vibeKey) {
+            // Update active class on buttons
+            document.querySelectorAll('.vibe-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const selectedBtn = document.getElementById(`btn-${vibeKey}`);
+            if (selectedBtn) {
+                selectedBtn.classList.add('active');
+            }
+
+            const data = vibes[vibeKey];
+            
+            // Set css variables dynamically for smooth transitions
+            root.style.setProperty('--active-color', data.color);
+            root.style.setProperty('--active-glow', data.glow);
+            root.style.setProperty('--orb-1-color', data.orb1);
+            root.style.setProperty('--orb-2-color', data.orb2);
+            root.style.setProperty('--orb-3-color', data.orb3);
+
+            // Update badge text
+            statusLabel.textContent = data.label;
+
+            // Trigger a quick pulse animation on the title
+            mainTitle.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                mainTitle.style.transform = 'none';
+            }, 150);
+        }
+    </script>
+</body>
+</html>
